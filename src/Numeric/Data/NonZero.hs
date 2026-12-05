@@ -1,3 +1,5 @@
+{-# LANGUAGE CPP #-}
+
 -- | Provides the 'NonZero' type for enforcing a non-zero invariant.
 --
 -- @since 0.1
@@ -30,7 +32,11 @@ import Data.Bifunctor (Bifunctor (first))
 import GHC.Stack.Types (HasCallStack)
 import Language.Haskell.TH (Code, Q)
 import Language.Haskell.TH.Syntax (Lift)
+#if MIN_VERSION_GLASGOW_HASKELL(9, 14, 1, 0)
+import Numeric.Algebra (AMonoid, data NonZero, data Zero)
+#else
 import Numeric.Algebra (AMonoid, pattern NonZero, pattern Zero)
+#endif
 import Numeric.Data.Internal.Utils (rmatching)
 import Numeric.Data.Internal.Utils qualified as Utils
 import Numeric.Data.NonZero.Internal (NonZero (MkNonZero, UnsafeNonZero))

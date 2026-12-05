@@ -31,7 +31,7 @@
       perSystem =
         { pkgs, ... }:
         let
-          ghc-version = "ghc9101";
+          ghc-version = "ghc9125";
           hlib = pkgs.haskell.lib;
           compiler = pkgs.haskell.packages."${ghc-version}".override {
             overrides =
@@ -52,7 +52,7 @@
               devTools = [
                 (hlib.dontCheck compiler.cabal-fmt)
                 (hlib.dontCheck compiler.haskell-language-server)
-                pkgs.nixfmt-rfc-style
+                pkgs.nixfmt
               ];
             };
           compilerPkgs = {
@@ -65,8 +65,8 @@
 
           apps = {
             format = nix-hs-utils.format compilerPkgs;
-            #lint = nix-hs-utils.lint compilerPkgs;
-            #lintRefactor = nix-hs-utils.lintRefactor compilerPkgs;
+            lint = nix-hs-utils.lint compilerPkgs;
+            lint-refactor = nix-hs-utils.lint-refactor compilerPkgs;
           };
         };
       systems = [

@@ -40,6 +40,9 @@ import Numeric.Data.ModP.Internal (ModP (MkModP, UnsafeModP))
 import Numeric.Data.ModP.Internal qualified as Internal
 import Optics.Core (ReversedPrism', ReversibleOptic (re), prism)
 
+-- $setup
+-- >>> :set -XDataKinds
+
 -- | @since 0.1
 unModP :: ModP p a -> a
 unModP (UnsafeModP x) = x

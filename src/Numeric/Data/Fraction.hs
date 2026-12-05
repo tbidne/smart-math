@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 
 -- | Provides the 'Fraction' type, a safer alternative to 'GHC.Real.Ratio'.
@@ -38,7 +39,11 @@ import Data.Bounds
 import GHC.Stack.Types (HasCallStack)
 import Language.Haskell.TH (Code, Q)
 import Language.Haskell.TH.Syntax (Lift)
+#if MIN_VERSION_GLASGOW_HASKELL(9, 14, 1, 0)
+import Numeric.Algebra.Additive.AMonoid (data NonZero, data Zero)
+#else
 import Numeric.Algebra.Additive.AMonoid (pattern NonZero, pattern Zero)
+#endif
 import Numeric.Algebra.Multiplicative.MEuclidean (MEuclidean)
 import Numeric.Algebra.Normed (Normed)
 import Numeric.Algebra.Rings.Semiring (Semiring)

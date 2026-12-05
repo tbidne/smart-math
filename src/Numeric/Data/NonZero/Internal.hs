@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE UndecidableInstances #-}
 
 -- | Provides the 'NonZero' type for enforcing a non-zero invariant.
@@ -25,7 +26,11 @@ import GHC.Records (HasField (getField))
 import GHC.Stack (HasCallStack)
 import Language.Haskell.TH.Syntax (Lift)
 import Numeric.Algebra (AMonoid)
-import Numeric.Algebra.Additive (pattern NonZero, pattern Zero)
+#if MIN_VERSION_GLASGOW_HASKELL(9, 14, 1, 0)
+import Numeric.Algebra.Additive.AMonoid (data NonZero, data Zero)
+#else
+import Numeric.Algebra.Additive.AMonoid (pattern NonZero, pattern Zero)
+#endif
 import Numeric.Algebra.MetricSpace (MetricSpace (diffR))
 import Numeric.Algebra.Multiplicative
   ( MEuclidean (mdivMod),

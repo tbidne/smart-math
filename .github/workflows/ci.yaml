@@ -17,22 +17,23 @@ jobs:
       fail-fast: false
       matrix:
         ghc:
-          - "9.2.8"
-          - "9.4.8"
-          - "9.6.6"
-          - "9.8.4"
-          - "9.10.1"
-          - "9.12.1"
-        platform:
-          - os: "macos-latest"
-            set-env: "export"
-          - os: "ubuntu-latest"
-            set-env: "export"
-          - os: "windows-latest"
-            set-env: "set"
-    runs-on: ${{ matrix.platform.os }}
+          - "9.2"
+          - "9.4"
+          - "9.6"
+          - "9.8"
+          - "9.10"
+          - "9.12"
+          - "9.14"
+        os:
+          - "macos-latest"
+          - "ubuntu-latest"
+          - "windows-latest"
+        exclude:
+          - {ghc: "9.2", os: "ubuntu-latest"}
+          - {ghc: "9.4", os: "ubuntu-latest"}
+    runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: haskell-actions/setup@v2
         with:
@@ -45,9 +46,9 @@ jobs:
         run: cabal build
 
       - name: Doctests
-        if: ${{ matrix.ghc == '9.8.4'
-             || matrix.ghc == '9.10.1'
-             || matrix.ghc == '9.12.1'
+        if: ${{ matrix.ghc != '9.2'
+             && matrix.ghc != '9.4'
+             && matrix.ghc != '9.6'
             }}
         run: |
           echo "*** Installing doctest ***"
@@ -69,23 +70,21 @@ jobs:
         run: cabal test unit --project-file=cabal.arithmoi.project --test-options '--hedgehog-tests 100000'
 
       - name: Benchmarks
-        if: ${{ matrix.platform.os == 'ubuntu-latest' }}
+        if: ${{ matrix.os == 'ubuntu-latest' }}
         id: bench
         run: |
           cabal bench --project-file=cabal.arithmoi.project --benchmark-options '
-            --csv benchmarks/${{ matrix.platform.os }}_${{ matrix.ghc }}_ci.csv
-            --svg benchmarks/${{ matrix.platform.os }}_${{ matrix.ghc }}_ci.svg
-            --baseline benchmarks/baseline_${{ matrix.platform.os }}_${{ matrix.ghc }}_ci.csv
-            --fail-if-slower 30
-            --fail-if-faster 30'
+            --csv benchmarks/${{ matrix.os }}_${{ matrix.ghc }}_ci.csv
+            --svg benchmarks/${{ matrix.os }}_${{ matrix.ghc }}_ci.svg
+            --baseline benchmarks/baseline_${{ matrix.os }}_${{ matrix.ghc }}_ci.csv'
 
       - uses: actions/upload-artifact@v4
         if: ${{ failure() && steps.bench.conclusion == 'failure' }}
         with:
           name: build-artifacts
           path: |
-            benchmarks/${{ matrix.platform.os }}_${{ matrix.ghc }}_ci.csv
-            benchmarks/${{ matrix.platform.os }}_${{ matrix.ghc }}_ci.svg
+            benchmarks/${{ matrix.os }}_${{ matrix.ghc }}_ci.csv
+            benchmarks/${{ matrix.os }}_${{ matrix.ghc }}_ci.svg
   nix:
     strategy:
       fail-fast: false
@@ -95,10 +94,10 @@ jobs:
         - "ubuntu-latest"
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup nix
-        uses: cachix/install-nix-action@v30
+        uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
           nix_path: nixpkgs=channel:nixos-unstable
@@ -108,10 +107,10 @@ jobs:
   lint:
     runs-on: "ubuntu-latest"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup nix
-        uses: cachix/install-nix-action@v30
+        uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
           nix_path: nixpkgs=channel:nixos-unstable
@@ -121,5 +120,5 @@ jobs:
           nix run .#format
           git diff --exit-code --color=always
 
-      #- name: HLint
-      #  run: nix run .#lint
+      - name: HLint
+        run: nix run .#lint

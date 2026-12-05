@@ -53,6 +53,7 @@ import Numeric.Data.Interval.Internal qualified as Internal
 import Optics.Core (Prism', ReversedPrism', ReversibleOptic (re), prism)
 
 -- $setup
+-- >>> :set -XDataKinds
 -- >>> :set -XTemplateHaskell
 
 -- | @since 0.1

@@ -41,6 +41,7 @@ import Numeric.Data.ModN.Internal qualified as Internal
 import Optics.Core (ReversedPrism', prism, re)
 
 -- $setup
+-- >>> :set -XDataKinds
 -- >>> :set -XTemplateHaskell
 -- >>> import Data.Int (Int8)
 -- >>> import Numeric.Data.ModN.Internal (mkModN)

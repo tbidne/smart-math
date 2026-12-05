@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 
@@ -41,11 +42,11 @@ import GHC.Records (HasField (getField))
 import GHC.Stack (HasCallStack)
 import Language.Haskell.TH.Syntax (Lift)
 import Numeric.Algebra.Additive.AGroup (AGroup ((.-.)), anegate)
-import Numeric.Algebra.Additive.AMonoid
-  ( AMonoid (zero),
-    pattern NonZero,
-    pattern Zero,
-  )
+#if MIN_VERSION_GLASGOW_HASKELL(9, 14, 1, 0)
+import Numeric.Algebra.Additive.AMonoid (AMonoid (zero), data NonZero, data Zero)
+#else
+import Numeric.Algebra.Additive.AMonoid (AMonoid (zero), pattern NonZero, pattern Zero)
+#endif
 import Numeric.Algebra.Additive.ASemigroup (ASemigroup ((.+.)))
 import Numeric.Algebra.MetricSpace (MetricSpace (diffR))
 import Numeric.Algebra.Multiplicative.MEuclidean (MEuclidean (mdivMod), mdiv, mgcd)
@@ -75,6 +76,7 @@ import Optics.Core
   )
 
 -- $setup
+-- >>> :set -XLexicalNegation
 -- >>> :set -XTemplateHaskell
 
 -- | Type for representing fractions. Designed to be similar to 'Ratio' with

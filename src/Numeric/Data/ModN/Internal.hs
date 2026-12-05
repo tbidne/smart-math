@@ -57,6 +57,7 @@ import Numeric.Data.Internal.Utils qualified as Utils
 import Optics.Core (A_Getter, LabelOptic (labelOptic), to)
 
 -- $setup
+-- >>> :set -XDataKinds
 -- >>> import Data.Int (Int8)
 
 -- NOTE: [Safe finite modular rounding]

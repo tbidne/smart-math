@@ -57,6 +57,7 @@ import Numeric.Convert.Real (FromReal (fromR), ToReal (toR))
 import Optics.Core (A_Getter, LabelOptic (labelOptic), to)
 
 -- $setup
+-- >>> :set -XDataKinds
 -- >>> :set -XTemplateHaskell
 
 type IntervalBound :: Type
